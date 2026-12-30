@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #1b1f24;
+  --surface-steel: #3a6a8a;
+  --accent-ice: #a7e3f2;
+  --text-primary: #eef4f8;
+  --text-secondary: #b9cad6;
+  --scrim-strong: rgba(27, 31, 36, 0.86);
+  --scrim-panel: rgba(27, 31, 36, 0.92);
+  --border-subtle: rgba(167, 227, 242, 0.16);
+  --border-steel: rgba(58, 106, 138, 0.45);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Outfit", "DM Sans", system-ui, sans-serif;
+  }
+
+  .font-mono-data {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [role="switch"]:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent-ice);
+    outline-offset: 2px;
+  }
+}
+
+.scrim-surface {
+  background-color: var(--scrim-strong);
+  border: 1px solid var(--border-subtle);
+}
+
+.scrim-panel {
+  background-color: var(--scrim-panel);
+  border: 1px solid var(--border-steel);
+}
+
+.fallback-grid {
+  background-color: #1b1f24;
+  background-image:
+    radial-gradient(ellipse 65% 50% at 50% 42%, rgba(58, 106, 138, 0.28), transparent 72%),
+    linear-gradient(rgba(167, 227, 242, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 227, 242, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  background-position: center center, center center, center center;
+}
+
+.reduced-motion-grid {
+  background-image:
+    radial-gradient(ellipse 60% 48% at 50% 44%, rgba(58, 106, 138, 0.2), transparent 74%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-safe-transition {
+    transition: none !important;
+    animation: none !important;
+  }
+}
